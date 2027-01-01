@@ -16,7 +16,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -33,7 +33,11 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           {/* Brand Identity */}
-          <Link to="/" className="flex items-center gap-3 group">
+          <Link
+            to="/"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="flex items-center gap-3 group"
+          >
             <div className="relative">
               <div className="w-12 h-12 bg-gradient-to-br from-slate-800 to-slate-950 rounded-xl flex items-center justify-center group-hover:from-blue-600 group-hover:to-blue-800 transition-all duration-500 shadow-lg group-hover:shadow-blue-500/25">
                 <Building2 className="w-6 h-6 text-white" />
@@ -84,6 +88,7 @@ export default function Navbar() {
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="relative p-2.5 text-slate-600 hover:text-blue-600 hover:bg-slate-50 rounded-xl transition-all duration-300"
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
             >
               <div
                 className={`transition-transform duration-300 ${isMobileMenuOpen ? "rotate-90" : ""}`}
